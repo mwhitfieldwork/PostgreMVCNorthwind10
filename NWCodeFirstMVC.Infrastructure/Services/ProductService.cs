@@ -48,6 +48,11 @@ namespace NWCodeFirstMVC.Infrastructure.Services
         {
             await _repo.DeleteAsync(id);
         }
+        public async Task<List<ProductModel>> SearchByNameAsync(string name)
+        {
+            var entities = await _repo.SearchByNameAsync(name);
+            return _mapper.Map<List<ProductModel>>(entities);
+        }
     }
 
 }

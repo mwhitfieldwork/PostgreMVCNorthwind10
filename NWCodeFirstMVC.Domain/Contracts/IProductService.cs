@@ -16,5 +16,6 @@ namespace NWCodeFirstMVC.Domain.Contracts
         Task<ProductModel> AddAsync(ProductModel model);
         Task UpdateAsync(ProductModel model);
         Task DeleteAsync(int id);
+        Task<List<ProductModel>> SearchByNameAsync(string name);
     }
 }
