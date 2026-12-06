@@ -41,6 +41,18 @@ namespace NWCodeFirstMVC.Api.Controllers
                 }
         }
 
+        // GET api/Product/search?name=cho
+        [HttpGet("search")]
+        public async Task<IActionResult> SearchProducts([FromQuery] string name = "")
+        {
+            // Empty search = the full list, so the box can be cleared without a special case
+            var products = string.IsNullOrWhiteSpace(name)
+                ? await _productService.GetAllAsync()
+                : await _productService.SearchByNameAsync(name.Trim());
+
+            return Ok(mapper.Map<List<GetProductDto>>(products));   // same shape as GetAllProduct
+        }
+
         [HttpGet("{id}")]
         public async Task<IActionResult> GetAProduct(int id)
         {
